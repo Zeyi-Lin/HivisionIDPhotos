@@ -126,8 +126,8 @@ def generate_layout_image(
     white_background = np.zeros([LAYOUT_HEIGHT, LAYOUT_WIDTH, 3], np.uint8)
     white_background.fill(255)
     
-    # 如果输入图像的高度不等于指定高度，则调整图像大小
-    if input_image.shape[0] != height:
+    # Resize if either input dimension differs from the requested photo size.
+    if input_image.shape[0] != height or input_image.shape[1] != width:
         input_image = cv2.resize(input_image, (width, height))
     
     # 如果需要旋转排版，则对图像进行转置和垂直镜像
