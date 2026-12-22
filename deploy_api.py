@@ -1,4 +1,4 @@
-from fastapi import FastAPI, UploadFile, Form, File
+from fastapi import FastAPI, UploadFile, Form, File, Query
 from hivision import IDCreator
 from hivision.error import FaceError
 from hivision.creator.layout_calculator import (
@@ -240,14 +240,26 @@ async def watermark(
     input_image: UploadFile = File(None),
     input_image_base64: str = Form(None),
     text: str = Form("Hello"),
-    size: int = 20,
-    opacity: float = 0.5,
-    angle: int = 30,
-    color: str = "#000000",
-    space: int = 25,
+    size: int = Form(None),
+    opacity: float = Form(None),
+    angle: int = Form(None),
+    color: str = Form(None),
+    space: int = Form(None),
     kb: int = Form(None),
     dpi: int = Form(300),
+    query_size: int = Query(20, alias="size"),
+    query_opacity: float = Query(0.5, alias="opacity"),
+    query_angle: int = Query(30, alias="angle"),
+    query_color: str = Query("#000000", alias="color"),
+    query_space: int = Query(25, alias="space"),
 ):
+    # Prefer form fields while preserving existing query-parameter clients.
+    size = size if size is not None else query_size
+    opacity = opacity if opacity is not None else query_opacity
+    angle = angle if angle is not None else query_angle
+    color = color if color is not None else query_color
+    space = space if space is not None else query_space
+
     if input_image_base64:
         img = base64_2_numpy(input_image_base64)
     else:
