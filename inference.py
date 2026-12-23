@@ -134,7 +134,7 @@ elif args.type == "add_background":
     if args.kb:
         resize_image_to_kb(result_image, args.output_image_dir, int(args.kb), dpi=args.dpi)
     else:
-        save_image_dpi_to_bytes(cv2.cvtColor(result_image, cv2.COLOR_RGBA2BGRA), args.output_image_dir, dpi=args.dpi)
+        save_image_dpi_to_bytes(result_image, args.output_image_dir, dpi=args.dpi)
 
 # 如果模式是生成排版照
 elif args.type == "generate_layout_photos":
