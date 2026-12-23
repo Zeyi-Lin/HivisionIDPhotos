@@ -154,7 +154,7 @@ async def photo_add_background(
     color: str = Form("000000"),
     kb: int = Form(None),
     dpi: int = Form(300),
-    render: int = Form(0),
+    render: int = Form(0, ge=0, le=2),
 ):
     render_choice = ["pure_color", "updown_gradient", "center_gradient"]
 
