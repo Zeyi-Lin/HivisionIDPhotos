@@ -201,6 +201,11 @@ async def generate_layout_photos(
     # try:
     if input_image_base64:
         img = base64_2_numpy(input_image_base64)
+        # Match multipart uploads, which are decoded as three-channel BGR.
+        if img.ndim == 2:
+            img = cv2.cvtColor(img, cv2.COLOR_GRAY2BGR)
+        elif img.shape[2] == 4:
+            img = cv2.cvtColor(img, cv2.COLOR_BGRA2BGR)
     else:
         image_bytes = await input_image.read()
         nparr = np.frombuffer(image_bytes, np.uint8)
