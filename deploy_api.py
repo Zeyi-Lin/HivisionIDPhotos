@@ -193,8 +193,8 @@ async def photo_add_background(
 async def generate_layout_photos(
     input_image: UploadFile = File(None),
     input_image_base64: str = Form(None),
-    height: int = Form(413),
-    width: int = Form(295),
+    height: int = Form(413, gt=0),
+    width: int = Form(295, gt=0),
     kb: int = Form(None),
     dpi: int = Form(300),
 ):
