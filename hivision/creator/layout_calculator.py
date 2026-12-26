@@ -34,14 +34,14 @@ def judge_layout(
     layout_row_no_transpose = 0  # 列
     for i in range(1, 4):
         centerBlockHeight_temp = input_height * i + PHOTO_INTERVAL_H * (i - 1)
-        if centerBlockHeight_temp < LIMIT_BLOCK_H:
+        if centerBlockHeight_temp <= LIMIT_BLOCK_H:
             centerBlockHeight_1 = centerBlockHeight_temp
             layout_row_no_transpose = i
         else:
             break
     for j in range(1, 9):
         centerBlockWidth_temp = input_width * j + PHOTO_INTERVAL_W * (j - 1)
-        if centerBlockWidth_temp < LIMIT_BLOCK_W:
+        if centerBlockWidth_temp <= LIMIT_BLOCK_W:
             centerBlockWidth_1 = centerBlockWidth_temp
             layout_col_no_transpose = j
         else:
@@ -53,14 +53,14 @@ def judge_layout(
     layout_row_transpose = 0  # 列
     for i in range(1, 4):
         centerBlockHeight_temp = input_width * i + PHOTO_INTERVAL_H * (i - 1)
-        if centerBlockHeight_temp < LIMIT_BLOCK_H:
+        if centerBlockHeight_temp <= LIMIT_BLOCK_H:
             centerBlockHeight_2 = centerBlockHeight_temp
             layout_row_transpose = i
         else:
             break
     for j in range(1, 9):
         centerBlockWidth_temp = input_height * j + PHOTO_INTERVAL_W * (j - 1)
-        if centerBlockWidth_temp < LIMIT_BLOCK_W:
+        if centerBlockWidth_temp <= LIMIT_BLOCK_W:
             centerBlockWidth_2 = centerBlockWidth_temp
             layout_col_transpose = j
         else:
