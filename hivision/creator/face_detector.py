@@ -132,7 +132,7 @@ def detect_face_face_plusplus(ctx: Context):
             ctx.face["roll_angle"] = roll_angle
         else:
             raise FaceError(
-                "Expected 1 face, but got {}".format(face_num), len(face_num)
+                "Expected 1 face, but got {}".format(face_num), face_num
             )
 
     elif status_code == 401:
