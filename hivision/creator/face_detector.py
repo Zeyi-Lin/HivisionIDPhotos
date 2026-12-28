@@ -160,6 +160,9 @@ def detect_face_face_plusplus(ctx: Context):
             f"Face++ Status code {status_code} Request entity too large: The image exceeds the 2MB limit.",
             status_code,
         )
+    else:
+        reason = response_json.get("error_message", "Unexpected response.")
+        raise APIError(f"Face++ Status code {status_code}: {reason}", status_code)
 
 
 def detect_face_retinaface(ctx: Context):
