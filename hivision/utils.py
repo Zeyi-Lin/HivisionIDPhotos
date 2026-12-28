@@ -163,8 +163,7 @@ def resize_image_to_kb_base64(input_image, target_size_kb, mode="exact"):
             quality = 1
 
     # Encode the image data to base64
-    img_base64 = base64.b64encode(img_byte_arr.getvalue()).decode("utf-8")
-    return "data:image/png;base64," + img_base64
+    return bytes_2_base64(img_byte_arr.getvalue())
 
 
 def numpy_2_base64(img: np.ndarray) -> str:
@@ -192,8 +191,10 @@ def base64_2_numpy(base64_image: str) -> np.ndarray:
 
 # 字节流转base64
 def bytes_2_base64(img_byte_arr: bytes) -> str:
+    """Encode PNG or JPEG bytes with the corresponding data URL media type."""
     base64_image = base64.b64encode(img_byte_arr).decode("utf-8")
-    return "data:image/png;base64," + base64_image
+    mime_type = "image/jpeg" if img_byte_arr.startswith(b"\xff\xd8\xff") else "image/png"
+    return "data:" + mime_type + ";base64," + base64_image
 
 
 def save_numpy_image(numpy_img, file_path):
